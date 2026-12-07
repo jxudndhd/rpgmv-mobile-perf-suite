@@ -27,6 +27,16 @@ Measured during a full Android optimization pass of a heavy 2D skeletal-animatio
 
 ---
 
+## Design Trade-offs & Limitations
+
+- **`new Function()` script caching (`MV_ScriptEvalCache.js`):** Compiles event scripts once into `Function` instances. This requires an environment that permits dynamic evaluation (standard in RPG Maker MV / Cordova / NW.js, but incompatible with strict `script-src` CSP headers that block `unsafe-eval`). Script caches are keyed by raw script string, so dynamically generated unique strings every frame would grow the cache unboundedly.
+- **Static page-condition indexing (`usesConditionVariable`):** Variable dependency tracking assumes map event page conditions are fixed after `Game_Map.setup()`. If another plugin mutates `$dataMap.events[i].pages[p].conditions` at runtime, call `$gameMap._buildConditionVarIndex()` to refresh the index.
+- **Decoded PCM audio RAM (`MV_WebGLContextRecovery.js`):** WebAudio buffers are stored as uncompressed decoded PCM in memory. Capping the LRU cache at `64` entries (default) keeps SE/Voice memory bounded on low-RAM Android devices while still avoiding repeated OGG decoding for frequent UI clicks and voice clips.
+- **Adaptive frame-skip threshold (`MV_HighFPSRenderFix.js`):** Setting `SkipThresholdMs` to `60ms` prevents RPG Maker MV from aggressively locking mobile devices to 30 FPS on minor frame dips, at the trade-off of letting rare heavy frames (`20–59ms`) render back-to-back instead of dropping them.
+- **Scissor mask constraints (`MV_HardwareScissorMask.js`):** Only register masks verified to be 100%-opaque axis-aligned rectangles. Non-rectangular, rotated, or soft-edged masks must remain unregistered so they fall back to standard `SpriteMaskFilter`.
+
+---
+
 ## Installation
 
 1. Copy the desired `.js` files from `plugins/` into your RPG Maker MV project's `js/plugins/` folder.

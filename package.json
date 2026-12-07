@@ -1,28 +1,28 @@
 {
-    "name":  "rpgmv-mobile-perf-suite",
-    "version":  "1.0.0",
-    "description":  "Drop-in RPG Maker MV performance \u0026 stability plugin suite for Android WebView and mobile browsers: High-FPS render fix, compiled script eval cache, selective variable refresh, WebAudio LRU cache, WebGL context auto-recovery, and hardware gl.scissor() masking.",
-    "type":  "module",
-    "scripts":  {
-                    "test":  "node tests/verify.mjs"
-                },
-    "keywords":  [
-                     "rpg-maker-mv",
-                     "performance",
-                     "mobile",
-                     "webgl",
-                     "webaudio",
-                     "plugin",
-                     "android-webview"
-                 ],
-    "license":  "MIT",
-    "author":  "jxudndhd \u003cjxudndhd@users.noreply.github.com\u003e",
-    "homepage":  "https://github.com/jxudndhd/rpgmv-mobile-perf-suite#readme",
-    "repository":  {
-                       "type":  "git",
-                       "url":  "git+https://github.com/jxudndhd/rpgmv-mobile-perf-suite.git"
-                   },
-    "bugs":  {
-                 "url":  "https://github.com/jxudndhd/rpgmv-mobile-perf-suite/issues"
-             }
+  "name": "rpgmv-mobile-perf-suite",
+  "version": "1.0.0",
+  "description": "Drop-in RPG Maker MV performance & stability plugin suite for Android WebView and mobile browsers: High-FPS render fix, compiled script eval cache, selective variable refresh, WebAudio LRU cache, WebGL context auto-recovery, and hardware gl.scissor() masking.",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/verify.mjs"
+  },
+  "keywords": [
+    "rpg-maker-mv",
+    "performance",
+    "mobile",
+    "webgl",
+    "webaudio",
+    "plugin",
+    "android-webview"
+  ],
+  "license": "MIT",
+  "author": "jxudndhd <jxudndhd@users.noreply.github.com>",
+  "homepage": "https://github.com/jxudndhd/rpgmv-mobile-perf-suite#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jxudndhd/rpgmv-mobile-perf-suite.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jxudndhd/rpgmv-mobile-perf-suite/issues"
+  }
 }
